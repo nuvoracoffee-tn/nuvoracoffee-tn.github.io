@@ -1,0 +1,26 @@
+{
+  "name": "NUVORA COFFEE",
+  "short_name": "NUVORA",
+  "description": "NUVORA COFFEE – Kaffee entdecken und direkt bestellen.",
+  "id": "./",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0d0c",
+  "theme_color": "#0f0d0c",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jetzt bestellen",
+      "short_name": "Bestellen",
+      "url": "./index.html?source=shortcut#order",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

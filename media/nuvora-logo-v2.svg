@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 278" width="515" height="278">
+<defs>
+<linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e2a6"/><stop offset=".55" stop-color="#d9b772"/><stop offset="1" stop-color="#9c7637"/></linearGradient>
+<linearGradient id="gn" gradientUnits="userSpaceOnUse" x1="0" y1="-708" x2="0" y2="0"><stop offset="0" stop-color="#f8e2a6"/><stop offset=".5" stop-color="#d9b772"/><stop offset="1" stop-color="#9c7637"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecca85"/><stop offset=".5" stop-color="#b4863f"/><stop offset="1" stop-color="#6f4b1f"/></linearGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="-200" y="-900" width="1200" height="1100"><rect x="-200" y="-900" width="1200" height="1100" fill="#fff"/><ellipse rx="163" ry="94" transform="translate(395 -330) rotate(-54)" fill="#000" stroke="#000" stroke-width="46"/></mask>
+</defs>
+<g transform="translate(182.88 151.14) scale(0.205)">
+ <path mask="url(#m)" fill="url(#gn)" d="M693-708L693-708L693-688Q661-684 645-671.50Q629-659 623.50-632Q618-605 618-556L618-556L618 2Q606 1 593.50 1Q581 1 567 2L567 2L133-548L133-164Q133-109 139-79.50Q145-50 165.50-37.50Q186-25 230-20L230-20L230 0Q211-2 180-2.50Q149-3 122-3L122-3Q99-3 75-2.50Q51-2 35 0L35 0L35-20Q67-25 83-37Q99-49 104.50-76.50Q110-104 110-152L110-152L110-602Q110-639 104.50-656.50Q99-674 82.50-680.50Q66-687 35-688L35-688L35-708Q51-707 75-706Q99-705 122-705L122-705Q146-705 168-706Q190-707 208-708L208-708L595-231L595-544Q595-599 589-628.50Q583-658 562.50-671Q542-684 498-688L498-688L498-708Q517-707 548-706Q579-705 606-705L606-705Q630-705 653.50-706Q677-707 693-708Z"/>
+ <g transform="translate(395 -330) rotate(-54)">
+  <ellipse rx="163" ry="94" fill="url(#gb)"/>
+  <path d="M-140 8C-76 -56 44 56 140 -14" fill="none" stroke="#fff3cf" stroke-width="13" stroke-linecap="round"/>
+ </g>
+</g>
+<text x="257.5" y="226" text-anchor="middle" font-family="PF" font-weight="600" font-size="52" letter-spacing="11" fill="url(#gt)">NUVORA</text>
+<g stroke="#c7a46a" stroke-width="1.2"><line x1="100" y1="257" x2="185" y2="257"/><line x1="330" y1="257" x2="415" y2="257"/></g>
+<text x="257.5" y="263" text-anchor="middle" font-family="MS" font-weight="500" font-size="14" letter-spacing="9.5" fill="#c7a46a">COFFEE</text>
+</svg>

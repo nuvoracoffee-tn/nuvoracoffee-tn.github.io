@@ -1,0 +1,4 @@
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{let p;try{p=e.data.json()}catch{return}e.waitUntil((async()=>{let u=new URL(self.registration.scope);try{const t=new URL(p.url,u);if(t.origin===u.origin&&t.pathname.startsWith(u.pathname))u=t}catch{};await self.registration.showNotification(p.title||'NUVORA COFFEE',{body:p.body||'',lang:['fr','ar','de','en','it'].includes(p.lang)?p.lang:'fr',dir:p.lang==='ar'?'rtl':'ltr',icon:'./icons/icon-192.png',tag:p.tag||'nuvora-coffee-time',data:{url:u.href}});if(u.searchParams.has('admin_order'))for(const c of await self.clients.matchAll({type:'window'}))c.postMessage({type:'nv-admin-order',url:u.href});})());});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.openWindow(e.notification.data?.url||self.registration.scope));});
