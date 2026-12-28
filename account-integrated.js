@@ -638,6 +638,40 @@ async function luckyAdmin(root) {
 const $=id=>document.getElementById(id), msg=s=>$('msg').textContent=s;
 if(!window.supabase){msg('Supabase indisponible. Vérifiez Internet / تحقق من الإنترنت');throw Error('Supabase unavailable')}
 const db=supabase.createClient('https://qhzlyccjrinwjrhhvpit.supabase.co','sb_publishable_PgTmKJO13JbvPoohszCyYQ_aITyNAdS');
+
+/* NUVORA Simulator: exchange a single-use ticket, not the shop session. */
+(function initNuvoraSimulator(){
+ const nav=document.querySelector('.nv-main'), account=document.getElementById('nuvoraAccount');
+ if(!nav||!account||document.getElementById('nvSimulatorLaunch'))return;
+ const captions={de:'Simulator spielen',fr:'Jouer au simulateur',ar:'لعبة محاكاة القهوة',en:'Play simulator',it:'Gioca al simulatore'};
+ const instructions={de:'Bitte melde dich zuerst bei NUVORA an und drücke dann erneut auf Simulator spielen.',fr:'Connectez-vous à NUVORA, puis appuyez de nouveau sur le simulateur.',ar:'سجّل دخولك إلى NUVORA ثم اضغط مرة أخرى على المحاكي.',en:'Sign in to NUVORA first, then press Play simulator again.',it:'Accedi a NUVORA, poi premi di nuovo il simulatore.'};
+ const errors={de:'Simulator-Anmeldung fehlgeschlagen. Prüfe, ob deine E-Mail bestätigt ist, und versuche es erneut.',fr:'Connexion au simulateur impossible. Vérifiez votre e-mail et réessayez.',ar:'تعذر الدخول للمحاكي. تأكد من بريدك الإلكتروني وحاول مجدداً.',en:'Simulator login failed. Confirm your email and try again.',it:'Accesso non riuscito. Verifica la tua e-mail e riprova.'};
+ const language=()=>document.getElementById('language')?.value||'fr';
+ const t=dict=>dict[language()]||dict.fr;
+ let busy=false;
+ const buttons=[];
+ async function launch(){
+  if(busy)return;busy=true;buttons.forEach(b=>b.disabled=true);
+  try{
+   const {data,error}=await db.auth.getSession();
+   if(error)throw error;
+   if(!data.session){document.querySelector('[data-tab="konto"]')?.click();account.scrollIntoView({block:'start',behavior:'smooth'});msg(t(instructions));return;}
+   const result=await db.rpc('nv_simulator_ticket');
+   if(result.error||typeof result.data!=='string'||!/^[a-f0-9]{64}$/.test(result.data))throw Error('Simulator ticket unavailable');
+   const form=document.createElement('form');form.method='POST';form.action='https://nuvora-coffee-business-simulator.newkookaburra64.chatgpt.site/api/nuvora-login';form.target='_top';form.style.display='none';
+   const field=document.createElement('input');field.type='hidden';field.name='ticket';field.value=result.data;form.append(field);document.body.append(form);form.submit();
+   setTimeout(()=>form.remove(),1000);
+  }catch(e){await nvDialog(t(errors),true);}
+  finally{busy=false;buttons.forEach(b=>b.disabled=false);}
+ }
+ const css=document.createElement('style');css.textContent='.nv-simulator-tab{padding:10px 15px;border:1px solid #78b7e7;border-radius:999px;color:#e3f2ff;background:#183c5b;font:600 14px/1.2 system-ui,sans-serif;cursor:pointer}.nv-simulator-tab:disabled{opacity:.6}@media(max-width:760px){.nv-simulator-tab{flex:1;padding:9px 3px;font-size:12px}}.nv-simulator-account{margin:12px 0 18px;display:block;width:100%;max-width:380px;padding:13px;border-radius:12px}';document.head.append(css);
+ function button(id,accountButton){let b=document.createElement('button');b.id=id;b.type='button';b.className='nv-simulator-tab'+(accountButton?' nv-simulator-account':'');b.textContent=t(captions);b.addEventListener('click',launch);buttons.push(b);return b;}
+ nav.append(button('nvSimulatorLaunch',false));
+ account.querySelector('.sectionhead')?.after(button('nvSimulatorAccount',true));
+ document.getElementById('language')?.addEventListener('change',()=>buttons.forEach(b=>b.textContent=t(captions)));
+ if(new URLSearchParams(location.search).get('simulator')==='1'){setTimeout(()=>{document.querySelector('[data-tab="konto"]')?.click();document.getElementById('nvSimulatorAccount')?.scrollIntoView({block:'center',behavior:'smooth'});},200);}
+})();
+
 let nvSavedAddress='';
 function nvMethodFields(){const m=$('method'),w=$('when');if(!m||!w)return;const delivery=m.value==='Lieferung';w.type=delivery?'text':'time';w.value=delivery?nvSavedAddress:'';const label=w.previousElementSibling;label.removeAttribute('data-i');label.removeAttribute('data-g');label.textContent=delivery?'Adresse de livraison / عنوان التوصيل':'Heure de retrait / وقت الاستلام';}
 async function nvFillProfile(session){const n=$('custname'),p=$('phone'),m=$('method');if(!n||!p||!m)return;n.value='';p.value='';nvSavedAddress='';n.readOnly=false;p.readOnly=false;m.onchange=nvMethodFields;nvMethodFields();if(!session)return;try{const rows=check(await db.from('customers').select('full_name,phone,address').eq('user_id',session.user.id).limit(2));if(rows.length!==1)return;const c=rows[0];n.value=c.full_name||'';p.value=c.phone||'';nvSavedAddress=c.address||'';n.readOnly=!!n.value;p.readOnly=!!p.value;nvMethodFields();}catch(e){console.warn('Profil / profile',e.message);}}
